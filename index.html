@@ -1128,6 +1128,36 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     document.body.appendChild(f);f.submit();
     return new Promise(function(){}); /* the page leaves for FormSubmit and comes back to the thank-you panel */
   }
+  /* every quote is also sent to Zapier, which adds the client to EZLynx */
+  var ZAP_HOOK='https://hooks.zapier.com/hooks/catch/29669802/4rd78w0/';
+  function zapSend(root,line,details,files){
+    if(!LIVE||!ZAP_HOOK||!navigator.sendBeacon)return;
+    try{
+      var p=new URLSearchParams(),q=function(sel){var el=root.querySelector(sel);return el?fmt(el):''};
+      p.append('Quote Type',line);
+      p.append('Submitted',new Date().toLocaleString('en-US',{timeZone:'America/Phoenix'}));
+      /* the same keys on every quote type, for mapping into EZLynx */
+      p.append('First Name',q('[data-k="First Name"]'));p.append('Last Name',q('[data-k="Last Name"]'));
+      p.append('Date of Birth',q('[data-k="Date of Birth"]')||q('[data-k="Owner\'s Date of Birth"]'));
+      p.append('Marital Status',q('[data-k="Marital Status"]'));p.append('Occupation',q('[data-k="Occupation"]'));
+      p.append('Email',q('input[type="email"]'));p.append('Phone',q('input[type="tel"]'));
+      p.append('Business Name',q('[data-k="Entity Name"]'));p.append('Effective Date',q('[data-k="Desired Effective Date"]'));
+      var w0=root.querySelector('.addr');
+      ['Street Address','Apt / Unit #','City','State','ZIP Code'].forEach(function(k){
+        var el=w0&&w0.querySelector('[data-part="'+k+'"]');p.append(k,el?(k==='State'?el.value.trim().toUpperCase():el.value.trim()):'')});
+      /* and every answer, labelled by section */
+      [].forEach.call(root.querySelectorAll('.sec'),function(sec){
+        var items=sec.querySelectorAll('.item'),groups=items.length?[].slice.call(items):[sec];
+        groups.forEach(function(g){
+          var pre=items.length?g.querySelector('.item-head b').textContent.trim():sec.dataset.title;
+          [].forEach.call(g.querySelectorAll('[data-k]'),function(el){p.append(pre+' - '+el.dataset.k,fmt(el))});
+        });
+      });
+      p.append('Dec Page Attached',files.length?'Yes':'No');
+      p.append('Full Details',details);
+      navigator.sendBeacon(ZAP_HOOK,p);
+    }catch(x){}
+  }
   function setPanel(panel,res){
     var eb=panel.querySelector('.eyebrow'),h=panel.querySelector('h3'),p=panel.querySelector('p');
     if(!panel.dataset.orig)panel.dataset.orig=JSON.stringify([eb.innerHTML,h.innerHTML,p.innerHTML]);
@@ -1174,6 +1204,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     document.getElementById('attachNames').textContent=picked.map(function(f){return f.name}).join(', ');
     mailHref=QUOTE_MAILTO+'&body='+encodeURIComponent(out.join('\n'));
     var val=function(sel){var el=body.querySelector(sel);return el?el.value.trim():''};
+    zapSend(body,LINES[current].title,out.join('\n'),picked);
     busyBtn(form,true);
     send('quote',{subject:'I would like a quote please! · '+LINES[current].title.replace(/ quote$/i,'')+' · '+nameEl.value.trim(),policy_type:LINES[current].title,
       name:nameEl.value.trim(),email:val('input[type="email"]'),phone:val('input[type="tel"]')},picked,out.join('\n'))
