@@ -16,6 +16,8 @@
 <meta property="og:image:alt" content="Tate The Broker: auto, home, business and life insurance">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<!-- Microsoft Clarity visitor stats. Everything inside the quote, quick quote and policy review forms is masked (data-clarity-mask), so no one's answers are recorded. -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqj5s3py3m");</script>
 <style>
 :root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -148,6 +150,9 @@ header{overflow-x:clip}
 .btn-ghost{border-color:currentColor;background:transparent;color:inherit}
 .btn-small{padding:8px 14px;font-size:.88rem}
 .bar .btn{padding:10px 16px;font-size:.92rem}
+.lang-btn{font:700 .82rem var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-left:6px;cursor:pointer;align-self:center}
+.lang-btn:hover{border-color:var(--glow)}
+.foot .lang-link{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;opacity:.85}
 @media (max-width:980px){
   .bar{row-gap:6px}
   nav{order:3;width:100%;justify-content:flex-start;padding-bottom:6px;margin-inline:-6px;row-gap:0}
@@ -349,6 +354,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
 .win-copy summary{cursor:pointer;font-weight:600;color:var(--rock-ink)}
 .win-copy pre{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.win,.win-check circle,.win-check path{animation:none;stroke-dashoffset:0}}
+.draft-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--sage-soft);border:1px solid var(--line);font-size:.92rem}
+.draft-note button{font:inherit;font-weight:700;color:var(--rock-ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .copyable{font-family:var(--mono);user-select:all}
 .side{display:grid;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px)}
@@ -415,6 +422,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
       <a href="#umbrella">Umbrella</a>
       <a href="#review">Policy Review</a>
       <a href="#about">About</a>
+      <button class="lang-btn" id="langBtn" type="button" lang="es" data-noi18n>Español</button>
     </nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="quoteMenu" aria-label="Get a quote">
       <svg viewBox="-24 0 120 52" aria-hidden="true">
@@ -760,7 +768,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   </div></div>
   <div class="band"><div class="wrap qwrap">
     <div style="min-width:0">
-      <form id="reviewForm" novalidate>
+      <form id="reviewForm" novalidate data-clarity-mask="True">
         <p class="req-note">All fields are required, including your declarations page.</p>
         <div class="sec">
           <div class="sec-head"><h3>Your declarations page</h3><p>Required for a review</p></div>
@@ -789,7 +797,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
         <p class="privacy">🔒 Your information is only used to review your insurance. We never sell or share it.</p>
         <div class="row"><button class="btn btn-rock" type="submit">Get my rec</button><span style="color:var(--muted);font-size:.88rem">A review is an opinion on your current policy. Actual savings depend on a full quote.</span></div>
       </form>
-      <div class="sec done" id="rDone" hidden>
+      <div class="sec done" id="rDone" hidden data-clarity-mask="True">
         <div class="win" aria-live="polite">
           <div class="win-top">
             <svg class="win-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
@@ -839,7 +847,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
         <button class="tab" role="tab" id="tab-bundle" data-line="bundle" aria-selected="false">Home + Auto Bundle</button>
         <button class="tab" role="tab" id="tab-commercial" data-line="commercial" aria-selected="false">Commercial Auto</button>
       </div>
-      <form id="quoteForm" novalidate>
+      <form id="quoteForm" novalidate data-clarity-mask="True">
         <p class="req-note">All fields are required except the declarations page. Put N/A for anything that doesn't apply.</p>
         <div id="formBody"></div>
         <div class="sec">
@@ -855,7 +863,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
         <p class="privacy">🔒 Your information is only used to quote your insurance. We never sell or share it.</p>
         <div class="row"><button class="btn btn-rock" type="submit">Send my request</button><span style="color:var(--muted);font-size:.88rem">Your request goes straight to Tate. No email app needed.</span></div>
       </form>
-      <div class="sec done" id="done" hidden>
+      <div class="sec done" id="done" hidden data-clarity-mask="True">
         <div class="win" aria-live="polite">
           <div class="win-top">
             <svg class="win-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
@@ -914,7 +922,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     </div>
     <div class="legal">
       <span>Tate Matheny is a licensed agent with Khaiser Insurance Group. License #22123705. Based in Arizona.</span>
-      <span>Coverage availability and licensing vary by state and carrier.</span>
+      <span>Coverage availability and licensing vary by state and carrier. <button class="lang-link" id="langLink" type="button" data-noi18n>Ver en español</button></span>
     </div>
   </div>
 </footer>
@@ -1062,7 +1070,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   }
   /* checks: required, email, 10-digit phone, 2-letter state, 5-digit ZIP */
   /* job titles too vague for carriers to rate */
-  var VAGUE=['employed','self employed','self-employed','selfemployed','work','working','job','business','business owner','owner','n/a','na','none','yes','no','full time','part time','fulltime','parttime','other','manager','sales'];
+  var VAGUE=['employed','self employed','self-employed','selfemployed','work','working','job','business','business owner','owner','n/a','na','none','yes','no','full time','part time','fulltime','parttime','other','manager','sales','empleado','empleada','trabajo','trabajador','negocio','dueño','dueña','ninguno','otro','gerente','ventas'];
   function invalid(el){
     if(el.dataset.part==='Apt / Unit #')return false; /* the only optional box */
     var v=el.value.trim();if(!v)return true;
@@ -1120,7 +1128,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     renumber(rep,sec.repeat);
     return it;
   }
-  function renumber(rep,label){[].forEach.call(rep.children,function(it,i){it.querySelector('b').textContent=label+' '+(i+1)+(it.dataset.spouse?' · '+it.dataset.spouse+' (required)':'')})}
+  function renumber(rep,label){[].forEach.call(rep.children,function(it,i){var b=it.querySelector('b');b.dataset.en=label+' '+(i+1)+(it.dataset.spouse?' · '+it.dataset.spouse+' (required)':'');b.textContent=b.dataset.en})}
+  function headEn(g){var b=g.querySelector('.item-head b');return b.dataset.en||b.textContent}
   function render(line){
     body.innerHTML='';
     LINES[line].sections.forEach(function(sec,si){
@@ -1145,7 +1154,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     if(line===current&&body.children.length)return;
     if(body.children.length){var frag=document.createDocumentFragment();while(body.firstChild)frag.appendChild(body.firstChild);cache[current]=frag}
     current=line;
-    if(cache[line]){body.appendChild(cache[line]);delete cache[line]} else render(line);
+    if(cache[line]){body.appendChild(cache[line]);delete cache[line]} else {render(line);if(typeof restoreQuote==='function'&&draft)restoreQuote()}
     document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.line===line)});
     document.getElementById('done').hidden=true;document.getElementById('quoteForm').hidden=false;
     if(location.hash.indexOf('#quote')===0&&history.replaceState)history.replaceState(null,'','#quote-'+line);
@@ -1153,9 +1162,65 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setLine(t.dataset.line)})});
   render('auto');
 
+  /* ---------- answers are kept on this device until they're sent (14 days max), so leaving the page loses nothing ---------- */
+  var STORE='ttb-draft-v1',FIELDS='input:not([type=hidden]):not([type=file]),select,textarea',restoring=false,qDirty=false,rDirty=false,saveT;
+  function readDraft(){try{var d=JSON.parse(localStorage.getItem(STORE)||'null');if(d&&Date.now()-d.t<14*864e5)return d}catch(x){}return {}}
+  function writeDraft(d){try{if(d.q||d.r){d.t=Date.now();localStorage.setItem(STORE,JSON.stringify(d))}else localStorage.removeItem(STORE)}catch(x){}}
+  function snapQuote(){return {line:current,secs:[].map.call(body.querySelectorAll(':scope>.sec'),function(s){
+    var items=s.querySelectorAll('.item'),groups=items.length?[].slice.call(items):[s];
+    return groups.map(function(g){return [].map.call(g.querySelectorAll(FIELDS),function(el){return el.type==='checkbox'?el.checked:el.value})})})}}
+  function snapReview(){var o={};[].forEach.call(document.getElementById('reviewForm').querySelectorAll('[id]'),function(el){if(/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)&&el.type!=='file')o[el.id]=el.value});return o}
+  function saveDraft(){if(restoring)return;clearTimeout(saveT);saveT=setTimeout(function(){
+    var d=readDraft();if(qDirty)d.q=snapQuote();if(rDirty)d.r=snapReview();writeDraft(d)},300)}
+  function clearDraft(which){var d=readDraft();delete d[which];writeDraft(d);if(which==='q')qDirty=false;else rDirty=false}
+  function setVal(el,v){if(el.disabled)return;
+    if(el.type==='checkbox'){if(el.checked!==v){el.checked=!!v;el.dispatchEvent(new Event('change',{bubbles:true}))}}
+    else if(el.value!==v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}}
+  function draftNote(form,onReset){
+    var n=document.createElement('p');n.className='draft-note';
+    n.appendChild(document.createTextNode('We saved your answers from last time. '));
+    var b=document.createElement('button');b.type='button';b.textContent='Start over';n.appendChild(b);
+    b.addEventListener('click',function(){onReset();n.remove()});
+    form.insertBefore(n,form.firstChild);
+  }
+  var draft=readDraft();
+  function restoreQuote(){
+    var q=draft.q;if(!q||q.used||q.line!==current)return;q.used=true;restoring=true;
+    [].forEach.call(body.querySelectorAll(':scope>.sec'),function(s,si){
+      var saved=q.secs[si];if(!saved)return;var rep=s.querySelector('.rep');
+      saved.forEach(function(vals,gi){
+        var g=s;
+        if(rep){g=rep.children[gi];if(!g){s.querySelector('.add').click();g=rep.children[gi]}if(!g)return}
+        var els=g.querySelectorAll(FIELDS);vals.forEach(function(v,k){if(els[k])setVal(els[k],v)});
+      });
+    });
+    restoring=false;qDirty=true;
+    [].forEach.call(body.querySelectorAll('label.f.bad'),function(l){l.classList.remove('bad')});
+    draftNote(document.getElementById('quoteForm'),function(){clearDraft('q');cache={};render(current)});
+  }
+  body.addEventListener('input',function(){if(!restoring){qDirty=true;saveDraft()}});
+  body.addEventListener('change',function(){if(!restoring){qDirty=true;saveDraft()}});
+  body.addEventListener('click',function(e){if(e.target.closest('button'))setTimeout(function(){if(qDirty)saveDraft()},0)});
+  window.addEventListener('pagehide',function(){clearTimeout(saveT);var d=readDraft();if(qDirty)d.q=snapQuote();if(rDirty)d.r=snapReview();if(qDirty||rDirty)writeDraft(d)});
+  if(draft.q&&LINES[draft.q.line]){if(draft.q.line===current)restoreQuote();else setLine(draft.q.line)}
+
   /* ---------- dec page files ---------- */
+  /* big phone photos are shrunk to about 2000px before sending, so uploads are quick and still easy to read */
+  function shrink(f){
+    if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type||'')||f.size<1.5*1048576)return Promise.resolve(f);
+    return new Promise(function(res){
+      var url=URL.createObjectURL(f),img=new Image(),done=function(x){URL.revokeObjectURL(url);res(x)};
+      img.onload=function(){try{
+        var s=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+        c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(b){done(b&&b.size<f.size?new File([b],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg',lastModified:Date.now()}):f)},'image/jpeg',.82);
+      }catch(e){done(f)}};
+      img.onerror=function(){done(f)};img.src=url;
+    });
+  }
   function fileWidget(dropId,inputId,listId){
-    var input=document.getElementById(inputId),list=document.getElementById(listId),drop=document.getElementById(dropId),picked=[];
+    var input=document.getElementById(inputId),list=document.getElementById(listId),drop=document.getElementById(dropId),picked=[];picked.ready=Promise.resolve();
     function draw(){
       list.innerHTML='';
       picked.forEach(function(f,i){
@@ -1166,7 +1231,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
         li.appendChild(s);li.appendChild(r);list.appendChild(li);
       });
     }
-    function add(fl){[].forEach.call(fl,function(f){picked.push(f)});draw()}
+    function add(fl){[].forEach.call(fl,function(f){
+      picked.push(f);
+      var p=shrink(f).then(function(nf){var i=picked.indexOf(f);if(i>-1&&nf!==f){picked[i]=nf;draw()}});
+      picked.ready=Promise.all([picked.ready,p])});draw()}
     input.addEventListener('change',function(){add(input.files);input.value=''});
     ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
     ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
@@ -1185,6 +1253,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   /* Formspree takes up to 5 files of 25MB each; the email links to them */
   function send(formName,fields,files,details){
     if(!LIVE)return Promise.resolve({ok:false});
+    return Promise.resolve(files.ready).then(function(){return sendNow(fields,files,details)});
+  }
+  function sendNow(fields,files,details){
     var withFiles=files.length<=5&&files.every(function(f){return f.size<=25*1048576});
     var fd=new FormData();
     fd.append('_subject',fields.subject);
@@ -1217,7 +1288,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
       [].forEach.call(root.querySelectorAll('.sec'),function(sec){
         var items=sec.querySelectorAll('.item'),groups=items.length?[].slice.call(items):[sec];
         groups.forEach(function(g){
-          var pre=items.length?g.querySelector('.item-head b').textContent.trim():sec.dataset.title;
+          var pre=items.length?headEn(g):sec.dataset.title;
           [].forEach.call(g.querySelectorAll('[data-k]'),function(el){p.append(pre+' - '+el.dataset.k,fmt(el))});
         });
       });
@@ -1269,7 +1340,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
       var items=sec.querySelectorAll('.item');
       var groups=items.length?[].slice.call(items):[sec];
       groups.forEach(function(g){
-        if(items.length) out.push('-- '+g.querySelector('.item-head b').textContent+' --');
+        if(items.length) out.push('-- '+headEn(g)+' --');
         [].forEach.call(g.querySelectorAll('[data-k]'),function(el){out.push('• '+el.dataset.k+': '+(fmt(el)||'—'))});
       });
       out.push('');
@@ -1285,7 +1356,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     busyBtn(form,true);
     send('quote',{subject:'I would like a quote please! · '+LINES[current].title.replace(/ quote$/i,'')+' · '+nameEl.value.trim(),policy_type:LINES[current].title,
       name:nameEl.value.trim(),email:val('input[type="email"]'),phone:val('input[type="tel"]')},picked,out.join('\n'))
-    .then(function(res){busyBtn(form,false);setPanel(done,res);form.hidden=true;done.hidden=false;done.scrollIntoView({block:'start'});
+    .then(function(res){busyBtn(form,false);if(res.ok)clearDraft('q');setPanel(done,res);form.hidden=true;done.hidden=false;done.scrollIntoView({block:'start'});
       /* if the site couldn't send it, open their email app with the request ready to go */
       if(!res.ok)location.href=mailHref});
   });
@@ -1298,6 +1369,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   var rPicked=fileWidget('rDrop','rFile','rFileList');
   var rForm=document.getElementById('reviewForm'),rDone=document.getElementById('rDone'),rErr=document.getElementById('rErr');
   [].forEach.call(rForm.querySelectorAll('[data-k]'),function(el){var c=function(){if(el.value.trim())el.closest('label.f').classList.remove('bad')};el.addEventListener('input',c);el.addEventListener('change',c)});
+  if(draft.r){restoring=true;Object.keys(draft.r).forEach(function(id){var el=document.getElementById(id);if(el&&rForm.contains(el))setVal(el,draft.r[id])});restoring=false;rDirty=true;
+    draftNote(rForm,function(){clearDraft('r');rForm.reset()})}
+  rForm.addEventListener('input',function(){if(!restoring){rDirty=true;saveDraft()}});
+  rForm.addEventListener('change',function(){if(!restoring){rDirty=true;saveDraft()}});
   rForm.addEventListener('submit',function(e){
     e.preventDefault();
     var miss=[],first=null;
@@ -1318,7 +1393,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     busyBtn(rForm,true);
     send('policy-review',{subject:'New policy review: '+v('r-type')+' · '+v('r-first')+' '+v('r-last'),policy_type:v('r-type'),name:v('r-first')+' '+v('r-last'),email:v('r-email'),phone:v('r-phone'),
       contact:v('r-contact'),notes:v('r-notes')},rPicked,out.join('\n'))
-    .then(function(res){busyBtn(rForm,false);setPanel(rDone,res);rForm.hidden=true;rDone.hidden=false;rDone.scrollIntoView({block:'start'});
+    .then(function(res){busyBtn(rForm,false);if(res.ok)clearDraft('r');setPanel(rDone,res);rForm.hidden=true;rDone.hidden=false;rDone.scrollIntoView({block:'start'});
       if(!res.ok)location.href='mailto:tate@khaiserinsurance.com?cc=mustofa@khaiserinsurance.com&subject='+encodeURIComponent('New policy review: '+v('r-first')+' '+v('r-last'))+'&body='+encodeURIComponent(out.join('\n'))});
   });
   document.getElementById('rEdit').addEventListener('click',function(){rDone.hidden=true;rForm.hidden=false;document.getElementById('rCopyMsg').textContent=''});
@@ -1350,6 +1425,61 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   function form(){var h=(location.hash||'').slice(1);return h==='review'||h==='quote'||h.indexOf('quote-')===0}
   function tick(){var on=!form()&&window.scrollY>240;bar.classList.toggle('on',on);document.body.classList.toggle('mbar-on',on)}
   window.addEventListener('scroll',tick,{passive:true});window.addEventListener('hashchange',function(){setTimeout(tick,0)});tick();
+})();
+</script>
+<script>
+/* ---------- Español: translates what visitors see. Lead emails stay in English (field names and choices keep their English values). ---------- */
+(function(){
+  var ES={"Home": "Casa", "Auto": "Auto", "Business": "Negocios", "Life": "Vida", "Umbrella": "Umbrella", "Policy Review": "Revisión de póliza", "About": "Nosotros", "CLOSE": "CERRAR", "What would you like quoted?": "¿Qué le gustaría cotizar?", "Home + Auto Bundle": "Paquete Casa + Auto", "Drop a dec, get my rec": "Envíe su póliza, reciba mi recomendación", "Quick quote · 30 sec": "Cotización rápida · 30 seg", "Independent insurance broker · Arizona": "Agente de seguros independiente · Arizona", "Insurance that's": "Seguros", "shopped, compared,": "cotizados, comparados", "and explained.": "y explicados.", "Home, auto, business, life and umbrella. I shop your coverage across a wide range of insurance companies, explain the trade-offs and handle the paperwork so you don't have to.": "Casa, auto, negocio, vida y umbrella. Comparo su cobertura entre una amplia variedad de aseguradoras, le explico las diferencias y me encargo del papeleo para que usted no tenga que hacerlo.", "Start my free quote": "Comenzar mi cotización gratis", "Call or text": "Llame o envíe un mensaje al", "Your Quote, Compared": "Su cotización, comparada", "Example": "Ejemplo", "Classic auto · Agreed value": "Auto clásico · Valor acordado", "Liability limits": "Límites de responsabilidad", "Comp / collision deductible": "Deducible amplio / colisión", "READY TO BIND": "LISTA PARA EMITIR", "What I cover": "Lo que cubro", "One broker for everything you own.": "Un solo agente para todo lo que usted tiene.", "Bundle where it saves you money, split carriers where it doesn't. You get one person to call either way.": "Combine pólizas cuando le ahorra dinero y sepárelas cuando no. De cualquier forma, tiene una sola persona a quien llamar.", "Property": "Propiedad", "Homeowners, condo, renters, landlord and vacant-home policies.": "Pólizas para propietarios, condominios, inquilinos, arrendadores y casas desocupadas.", "See home coverage →": "Ver cobertura de casa →", "Vehicles": "Vehículos", "Daily drivers, new drivers, classics, RVs, motorcycles and Mexico trips.": "Autos de uso diario, conductores nuevos, clásicos, casas rodantes, motocicletas y viajes a México.", "See auto coverage →": "Ver cobertura de auto →", "Commercial": "Comercial", "General liability, commercial auto, BOPs and coverage for contractors.": "Responsabilidad general, auto comercial, pólizas para dueños de negocio (BOP) y cobertura para contratistas.", "See business coverage →": "Ver cobertura de negocio →", "Family": "Familia", "Term and permanent coverage that takes care of the people who depend on you.": "Cobertura temporal y permanente que protege a las personas que dependen de usted.", "See life coverage →": "Ver seguro de vida →", "Liability": "Responsabilidad", "An extra layer of liability above your home and auto limits.": "Una capa extra de responsabilidad por encima de los límites de su casa y auto.", "See umbrella coverage →": "Ver cobertura umbrella →", "Rentals": "Rentas", "Short-Term Rentals": "Rentas a corto plazo", "Airbnb, VRBO and other short-term rentals, placed with carriers that write STRs specifically.": "Airbnb, VRBO y otras rentas a corto plazo, colocadas con aseguradoras que se especializan en ellas.", "See rental coverage →": "Ver cobertura de rentas →", "Specialty": "Especial", "Hard-to-Place": "Difíciles de asegurar", "Non-standard risks, prior cancellations, and the policies other brokers pass on. Bring them here first.": "Riesgos no estándar, cancelaciones previas y las pólizas que otros agentes rechazan. Tráigalas aquí primero.", "Request a quote →": "Solicitar cotización →", "Free review": "Revisión gratis", "Send your current dec page and get an honest look at your coverage first.": "Envíe su página de declaraciones actual y reciba primero una opinión honesta de su cobertura.", "Drop a dec →": "Enviar mi póliza →", "Where I work": "Dónde trabajo", "Rooted in Arizona. Licensed well beyond it.": "Con raíces en Arizona. Con licencia mucho más allá.", "Home base": "Base", "Arizona": "Arizona", "Based in Arizona and rooted in the local market, where most clients are.": "Con sede en Arizona y arraigado en el mercado local, donde están la mayoría de los clientes.", "Reach": "Alcance", "United States": "Estados Unidos", "Licensed to place coverage for clients across the country, wherever you've landed.": "Con licencia para asegurar a clientes en todo el país, dondequiera que viva.", "Cross-border": "Transfronterizo", "México": "México", "Coverage for clients and businesses with needs on both sides of the border.": "Cobertura para clientes y negocios con necesidades en ambos lados de la frontera.", "How it works": "Cómo funciona", "Quoted, compared, and covered.": "Cotizado, comparado y asegurado.", "Tell me what you've got": "Cuénteme lo que tiene", "Fill out the quote form and attach your current declarations page if you have one.": "Llene el formulario de cotización y adjunte su página de declaraciones actual si la tiene.", "I shop the market": "Comparo el mercado", "I run your info across my carriers and send back real options, with deductibles and coverage limits laid out side by side.": "Cotizo su información con mis aseguradoras y le envío opciones reales, con deducibles y límites de cobertura lado a lado.", "You pick, I bind": "Usted elige, yo emito", "Choose which option works for you and I'll take care of the rest.": "Elija la opción que le convenga y yo me encargo del resto.", "Free policy review": "Revisión de póliza gratis", "Drop a dec, get my rec.": "Envíe su póliza, reciba mi recomendación.", "Not ready for a full quote? Send me your current declarations page. I'll go over your coverage, flag any gaps, and tell you whether it looks worth shopping.": "¿Todavía no quiere una cotización completa? Envíeme su página de declaraciones actual. Revisaré su cobertura, le señalaré cualquier hueco y le diré si vale la pena compararla.", "Send my dec page": "Enviar mi póliza", "What you send": "Lo que usted envía", "Your current declarations page. A PDF or a photo works.": "Su página de declaraciones actual. Sirve un PDF o una foto.", "What I look at": "Lo que reviso", "Limits, deductibles, gaps in coverage, and anything that looks out of line for what you're paying.": "Límites, deducibles, huecos en la cobertura y cualquier cosa que no cuadre con lo que está pagando.", "What you get": "Lo que recibe", "A straight answer on how your policy looks. If there may be room to save, I'll tell you what a full quote would take.": "Una respuesta directa sobre cómo está su póliza. Si hay posibilidad de ahorrar, le diré qué se necesita para una cotización completa.", "Client reviews": "Opiniones de clientes", "What clients say.": "Lo que dicen los clientes.", "Real reviews from Google, shortened to fit. Individual results vary.": "Reseñas reales de Google, en inglés y resumidas. Los resultados individuales varían.", "Paying too much? Let's find out.": "¿Paga demasiado? Averigüémoslo.", "Have your declarations page ready and it takes about ten minutes.": "Tenga lista su página de declaraciones y tomará unos diez minutos.", "Get my quote": "Obtener mi cotización", "Home insurance": "Seguro de casa", "Protect the place you call home.": "Proteja el lugar al que llama hogar.", "From your first house to your rental properties, I find coverage that fits what you own, with limits that match what it would actually cost to rebuild.": "Desde su primera casa hasta sus propiedades de renta, encuentro cobertura que se ajusta a lo que tiene, con límites que corresponden a lo que realmente costaría reconstruir.", "Quote my home": "Cotizar mi casa", "Policies I write": "Pólizas que ofrezco", "Every kind of property.": "Todo tipo de propiedad.", "Homeowners": "Propietarios", "Condo (HO-6)": "Condominio (HO-6)", "Renters": "Inquilinos", "Landlord / rental dwelling": "Arrendador / vivienda en renta", "Vacant home": "Casa desocupada", "Short-term rental": "Renta a corto plazo", "Manufactured & mobile homes": "Casas prefabricadas y móviles", "High-value homes": "Casas de alto valor", "I have access to a wide range of carriers, including ones that specialize in rentals, vacant homes and high-risk properties.": "Tengo acceso a una amplia variedad de aseguradoras, incluidas algunas que se especializan en rentas, casas desocupadas y propiedades de alto riesgo.", "Why I get it": "Por qué lo entiendo", "I own rentals myself, and a few of them are in high-risk areas. I've been through the process of getting tough properties covered, so I know what it takes.": "Yo mismo tengo propiedades en renta, y algunas están en zonas de alto riesgo. Ya pasé por el proceso de asegurar propiedades difíciles, así que sé lo que se necesita.", "I'm not only your broker. I'm a policyholder too, and I shop my own coverage the same way I'll shop yours.": "No solo soy su agente. También soy asegurado, y comparo mi propia cobertura igual que compararé la suya.", "What a policy includes": "Lo que incluye una póliza", "Read your dec page like a pro.": "Lea su página de declaraciones como un experto.", "Every homeowners policy is built from the same parts. Here's what each one means.": "Toda póliza de casa tiene las mismas partes. Esto es lo que significa cada una.", "Have me review yours": "Que revise la suya", "Coverage A · Dwelling": "Cobertura A · Vivienda", "Rebuilds the structure of your home after a covered loss.": "Reconstruye la estructura de su casa después de una pérdida cubierta.", "Coverage B · Other structures": "Cobertura B · Otras estructuras", "Detached garages, casitas, block walls and fences.": "Garajes separados, casitas, bardas y cercas.", "Coverage C · Personal property": "Cobertura C · Bienes personales", "Furniture, electronics, clothes and everything else you own.": "Muebles, electrónicos, ropa y todo lo demás que tiene.", "Coverage D · Loss of use": "Cobertura D · Pérdida de uso", "Living costs while your home is repaired.": "Gastos de vivienda mientras reparan su casa.", "Coverage E · Liability": "Cobertura E · Responsabilidad", "Protects you if someone is hurt on your property.": "Le protege si alguien se lastima en su propiedad.", "Wind / hail deductible": "Deducible de viento / granizo", "Often separate from your main deductible. I'll show you the price difference for each option.": "Muchas veces es aparte de su deducible principal. Le mostraré la diferencia de precio de cada opción.", "Short-term rentals": "Rentas a corto plazo", "Airbnb and VRBO hosts need coverage written for guest stays. I place STRs with carriers that specialize in them.": "Los anfitriones de Airbnb y VRBO necesitan cobertura hecha para huéspedes. Coloco estas rentas con aseguradoras que se especializan en ellas.", "Auto insurance": "Seguro de auto", "Coverage for everything you drive.": "Cobertura para todo lo que maneja.", "Daily drivers, teen drivers, weekend classics. I match each vehicle to the right carrier instead of forcing everything onto one policy.": "Autos de uso diario, conductores adolescentes, clásicos de fin de semana. Asigno cada vehículo a la aseguradora correcta en lugar de forzar todo en una sola póliza.", "Quote my auto": "Cotizar mi auto", "Coverage basics": "Lo básico de la cobertura", "What actually protects you.": "Lo que realmente le protege.", "Arizona's legal minimum is a starting point, not a recommendation. I'll show you what higher limits cost so you can decide.": "El mínimo legal de Arizona es un punto de partida, no una recomendación. Le mostraré cuánto cuestan límites más altos para que usted decida.", "Bodily injury & property damage": "Lesiones corporales y daños a la propiedad", "Pays for others' injuries and damage when you're at fault.": "Paga las lesiones y daños de otros cuando usted tiene la culpa.", "Uninsured / underinsured motorist": "Conductor sin seguro / con seguro insuficiente", "Covers you when the other driver has little or no insurance.": "Le cubre cuando el otro conductor tiene poco o ningún seguro.", "Comprehensive": "Cobertura amplia", "Hail, theft, cracked windshields, and other damage outside a collision.": "Granizo, robo, parabrisas estrellados y otros daños fuera de un choque.", "Collision": "Colisión", "Repairs your vehicle after an accident, whoever caused it.": "Repara su vehículo después de un accidente, sin importar quién lo causó.", "Rental & roadside": "Auto de renta y asistencia vial", "A rental while yours is in the shop, plus towing and jump-starts.": "Un auto de renta mientras el suyo está en el taller, además de grúa y pasar corriente.", "Vehicles I insure": "Vehículos que aseguro", "From commuters to collector cars.": "Desde autos de diario hasta autos de colección.", "Personal auto": "Auto personal", "Teen & new drivers": "Conductores adolescentes y nuevos", "Hard-to-place, high-risk & SR-22": "Difíciles de asegurar, alto riesgo y SR-22", "Classic & collector": "Clásicos y de colección", "Motorcycles": "Motocicletas", "RVs & motorhomes": "Casas rodantes y motorhomes", "Boats": "Botes", "Mexico travel coverage": "Cobertura para viajes a México", "I have access to a wide range of carriers, from standard markets to specialty and collector-car coverage, so there's usually a good fit.": "Tengo acceso a una amplia variedad de aseguradoras, desde mercados estándar hasta cobertura especial y para autos de colección, así que casi siempre hay una buena opción.", "Business insurance": "Seguro de negocio", "Coverage that keeps the job moving.": "Cobertura que mantiene su negocio en marcha.", "Commercial auto, liability, property and workers' comp for Arizona small businesses, all handled by one broker.": "Auto comercial, responsabilidad, propiedad y compensación al trabajador para pequeños negocios de Arizona, todo con un solo agente.", "Quote my business": "Cotizar mi negocio", "Commercial lines": "Seguros comerciales", "Built for Arizona small business.": "Hecho para pequeños negocios de Arizona.", "Contractors, landscapers, haulers, retail shops and service businesses.": "Contratistas, jardineros, transportistas, tiendas y negocios de servicios.", "Commercial auto": "Auto comercial", "Trucks, vans and cutaways your business owns or drives.": "Camionetas, vans y camiones que su negocio tiene o maneja.", "General liability": "Responsabilidad general", "Covers third-party injury and property damage from your work.": "Cubre lesiones y daños a la propiedad de terceros causados por su trabajo.", "Business owner's policy (BOP)": "Póliza para dueños de negocio (BOP)", "Liability and business property bundled together.": "Responsabilidad y propiedad del negocio en un solo paquete.", "Workers' compensation": "Compensación al trabajador", "Required in Arizona once you have employees.": "Obligatoria en Arizona una vez que tiene empleados.", "Commercial property": "Propiedad comercial", "Your building, equipment, tools and inventory.": "Su edificio, equipo, herramientas e inventario.", "Ready to cover your business?": "¿Listo para asegurar su negocio?", "Tell me about your operation and I'll shop it for you.": "Cuénteme sobre su negocio y yo lo cotizo por usted.", "Life insurance": "Seguro de vida", "Take care of the people who count on you.": "Cuide a las personas que cuentan con usted.", "Replace your income, pay off the mortgage, or cover your kids' future. I'll help you figure out how much coverage makes sense and compare prices.": "Reemplace su ingreso, liquide la hipoteca o asegure el futuro de sus hijos. Le ayudo a calcular cuánta cobertura tiene sentido y a comparar precios.", "Call 602-315-0924": "Llamar al 602-315-0924", "Options": "Opciones", "Term or permanent.": "Temporal o permanente.", "Most families start with term. Permanent coverage can make sense for estate planning or lifelong needs.": "La mayoría de las familias empieza con un seguro temporal. La cobertura permanente puede tener sentido para planificación patrimonial o necesidades de por vida.", "Term life": "Vida temporal", "Coverage for a set number of years, often 10, 20 or 30. The most coverage for the lowest price.": "Cobertura por un número fijo de años, muchas veces 10, 20 o 30. La mayor cobertura al menor precio.", "Whole life": "Vida entera", "Lifelong coverage that builds cash value over time.": "Cobertura de por vida que acumula valor en efectivo con el tiempo.", "Mortgage protection": "Protección hipotecaria", "Sized to pay off your home if something happens to you.": "Calculada para liquidar su casa si algo le pasa.", "Final expense": "Gastos finales", "A smaller policy that covers funeral and end-of-life costs.": "Una póliza más pequeña que cubre el funeral y los gastos al final de la vida.", "Not sure how much you need?": "¿No sabe cuánto necesita?", "Call or text 602-315-0924 and we'll work through it together.": "Llame o envíe un mensaje al 602-315-0924 y lo vemos juntos.", "Umbrella insurance": "Seguro umbrella", "An extra layer when a claim goes past your limits.": "Una capa extra cuando un reclamo supera sus límites.", "If a lawsuit goes beyond your auto or home liability limits, an umbrella policy picks up the rest. It's usually one of the cheapest ways to protect what you've built.": "Si una demanda supera los límites de responsabilidad de su auto o casa, una póliza umbrella cubre el resto. Suele ser una de las formas más económicas de proteger lo que ha construido.", "It sits on top of your other policies.": "Va encima de sus otras pólizas.", "Your home and auto liability pay first. The umbrella kicks in after those limits run out.": "La responsabilidad de su casa y auto paga primero. La umbrella entra cuando esos límites se agotan.", "$1,000,000+ limits": "Límites de $1,000,000+", "Protects you against others": "Le protege frente a terceros", "Add anytime": "Agréguela cuando quiera", "Who it's for": "Para quién es", "Homeowners, landlords, families with teen drivers, and anyone with savings or assets to protect.": "Propietarios, arrendadores, familias con conductores adolescentes y cualquiera con ahorros o bienes que proteger.", "What it covers": "Qué cubre", "Injury and property damage claims above your other limits, plus some claims those policies exclude, like libel or slander.": "Reclamos por lesiones y daños a la propiedad por encima de sus otros límites, además de algunos reclamos que esas pólizas excluyen, como difamación o calumnia.", "What it needs": "Qué requiere", "Carriers usually require certain liability limits on your home and auto first. I'll line those up for you.": "Las aseguradoras normalmente piden ciertos límites de responsabilidad en su casa y auto primero. Yo me encargo de ajustarlos.", "When to add it": "Cuándo agregarla", "Anytime. You can add an umbrella in the middle of a policy term.": "Cuando quiera. Puede agregar una umbrella a mitad de la vigencia de una póliza.", "Meet the team.": "Conozca al equipo.", "Tate The Broker is an independent insurance broker serving clients across the U.S. and even in Mexico.": "Tate The Broker es un agente de seguros independiente que atiende a clientes en todo Estados Unidos e incluso en México.", "Why a broker": "Por qué un agente independiente", "I work for you, not one carrier.": "Trabajo para usted, no para una sola aseguradora.", "Captive agents sell one company's products. As an independent broker, I have access to a wide range of carriers, from the names you know to specialty markets. If one raises your rate at renewal, I can shop it again without you starting over.": "Los agentes cautivos venden los productos de una sola compañía. Como agente independiente, tengo acceso a una amplia variedad de aseguradoras, desde las que usted conoce hasta mercados especializados. Si una le sube la tarifa al renovar, puedo volver a cotizar sin que usted empiece de cero.", "Licensed across the U.S., with cross-border coverage in México.": "Con licencia en todo Estados Unidos y cobertura transfronteriza en México.", "The team": "El equipo", "Broker · Owner": "Agente · Dueño", "Senior Account Manager": "Gerente de cuentas sénior", "Follow along": "Síganos", "Let's look at your coverage.": "Revisemos su cobertura.", "Call or text 602-315-0924, or send a quote request.": "Llame o envíe un mensaje al 602-315-0924, o envíe una solicitud de cotización.", "Get a quote": "Obtener cotización", "Upload your declarations page(s) and I'll review them.": "Suba su(s) página(s) de declaraciones y yo las reviso.", "All fields are required, including your declarations page.": "Todos los campos son obligatorios, incluida su página de declaraciones.", "Your declarations page": "Su página de declaraciones", "Required for a review": "Necesaria para la revisión", "Attach your declarations page": "Adjunte su página de declaraciones", "PDF or photo. Tap to choose, or drag files here.": "PDF o foto. Toque para elegir o arrastre los archivos aquí.", "About you": "Sus datos", "First Name": "Nombre", "Last Name": "Apellido", "Phone Number": "Teléfono", "Email Address": "Correo electrónico", "Policy type": "Tipo de póliza", "Choose…": "Elija…", "Home & Auto": "Casa y auto", "Rental property": "Propiedad en renta", "Other": "Otro", "Best way to reach you": "Mejor forma de contactarle", "Text": "Mensaje de texto", "Call": "Llamar", "Email": "Correo electrónico", "Anything you want me to look at?": "¿Algo en particular que quiera que revise?", "🔒 Your information is only used to review your insurance. We never sell or share it.": "🔒 Su información solo se usa para revisar su seguro. Nunca la vendemos ni la compartimos.", "Get my rec": "Recibir mi recomendación", "A review is an opinion on your current policy. Actual savings depend on a full quote.": "Una revisión es una opinión sobre su póliza actual. El ahorro real depende de una cotización completa.", "Request received": "Solicitud recibida", "Your files were too large to upload here, so please email your dec page to": "Sus archivos eran demasiado grandes para subirlos aquí, así que por favor envíe su página de declaraciones por correo a", "We review everything you sent": "Revisamos todo lo que envió", "Your details and any dec page you sent, line by line.": "Sus datos y cualquier página de declaraciones que haya enviado, línea por línea.", "We shop it across carriers": "Lo comparamos entre aseguradoras", "Looking for the right coverage at the best price we can find.": "Buscando la cobertura correcta al mejor precio que podamos encontrar.", "We reach out with your options": "Le contactamos con sus opciones", "By call or text, with a straight recommendation. No pressure.": "Por llamada o mensaje, con una recomendación directa. Sin presión.", "See what you sent": "Ver lo que envió", "Back to home": "Volver al inicio", "Last step": "Último paso", "Email this with your dec page attached.": "Envíe esto por correo con su página de declaraciones adjunta.", "Copy your request and send it to": "Copie su solicitud y envíela a", "with": "con", "attached.": "adjunto.", "Copy request": "Copiar solicitud", "Edit details": "Editar datos", "Where to find it": "Dónde encontrarla", "Your declarations page is usually the first page of your policy, or in your carrier's app under documents.": "Su página de declaraciones suele ser la primera página de su póliza, o está en la app de su aseguradora en la sección de documentos.", "Ready for a full quote?": "¿Listo para una cotización completa?", "Go to the quote form": "Vaya al formulario de cotización", "instead.": "en su lugar.", "Prefer to talk?": "¿Prefiere hablar?", "Free quote": "Cotización gratis", "Request your quote.": "Solicite su cotización.", "Pick a policy type, fill in the details for everyone going on the policy, and attach your current declarations page if you have one.": "Elija un tipo de póliza, llene los datos de todas las personas que irán en la póliza y adjunte su página de declaraciones actual si la tiene.", "Short on time?": "¿Tiene poco tiempo?", "Quick quote": "Cotización rápida", "Just send your name and number. We'll call you and take care of the rest.": "Solo envíe su nombre y número. Le llamamos y nos encargamos del resto.", "Start quick quote": "Empezar cotización rápida", "Full Name": "Nombre completo", "What do you need quoted?": "¿Qué necesita cotizar?", "Business / Commercial": "Negocio / Comercial", "Send quick quote": "Enviar cotización rápida", "🔒 Only used to quote your insurance.": "🔒 Solo se usa para cotizar su seguro.", "Or fill out the full quote for faster pricing": "O llene la cotización completa para recibir precios más rápido", "Commercial Auto": "Auto comercial", "All fields are required except the declarations page. Put N/A for anything that doesn't apply.": "Todos los campos son obligatorios excepto la página de declaraciones. Escriba N/A en lo que no aplique.", "Drivers": "Conductores", "Add everyone in your household who drives": "Agregue a todas las personas de su hogar que manejan", "Marital Status": "Estado civil", "Single": "Soltero(a)", "Married": "Casado(a)", "Divorced": "Divorciado(a)", "Widowed": "Viudo(a)", "Domestic partner": "Pareja de hecho", "Date of Birth": "Fecha de nacimiento", "Occupation": "Ocupación", "Be specific, e.g. Registered Nurse or Electrician": "Sea específico, por ejemplo: Enfermera titulada o Electricista", "Education Level": "Nivel de estudios", "High school / GED": "Preparatoria / GED", "Some college": "Algo de universidad", "Associate degree": "Título técnico (Associate)", "Bachelor's degree": "Licenciatura", "Master's degree": "Maestría", "Doctorate": "Doctorado", "Driver's License Number": "Número de licencia de manejo", "License State": "Estado de la licencia", "+ Add another driver": "+ Agregar otro conductor", "Household": "Hogar", "Current Address": "Dirección actual", "Street Address": "Calle y número", "Apt / Unit #": "Depto. / Unidad #", "City": "Ciudad", "State": "Estado", "ZIP Code": "Código postal", "Rent or Own Home": "¿Renta o es dueño de su casa?", "Own": "Dueño", "Rent": "Renta", "Best Phone Number": "Mejor número de teléfono", "Vehicle VIN": "VIN del vehículo", "Owned, Financed, or Leased": "Pagado, financiado o arrendado", "Owned outright": "Totalmente pagado", "Financed": "Financiado", "Leased": "Arrendado", "Lienholder / Bank Name": "Acreedor / Nombre del banco", "If you own it outright or don't know right now, put N/A": "Si está totalmente pagado o no lo sabe ahora, escriba N/A", "Estimated Annual Mileage": "Millaje anual estimado", "+ Add another vehicle": "+ Agregar otro vehículo", "Current coverage": "Cobertura actual", "Current Insurance Carrier": "Aseguradora actual", "Desired Effective Date": "Fecha de inicio deseada", "Current Coverage Limits": "Límites de cobertura actuales", "SR-22 Filing Required?": "¿Requiere SR-22?", "No": "No", "Yes": "Sí", "Declarations page": "Página de declaraciones", "Optional, but it speeds things up": "Opcional, pero agiliza el proceso", "Attach your current declarations page": "Adjunte su página de declaraciones actual", "🔒 Your information is only used to quote your insurance. We never sell or share it.": "🔒 Su información solo se usa para cotizar su seguro. Nunca la vendemos ni la compartimos.", "Send my request": "Enviar mi solicitud", "Your request goes straight to Tate. No email app needed.": "Su solicitud llega directo a Tate. No necesita su app de correo.", "Send this to Tate to start your quote.": "Envíe esto a Tate para iniciar su cotización.", "We couldn't send your request from the site, so we opened it in your email app. Just hit send.": "No pudimos enviar su solicitud desde el sitio, así que la abrimos en su app de correo. Solo presione enviar.", "Didn't open?": "¿No se abrió?", "Copy it below and email it to": "Cópiela abajo y envíela por correo a", "Attach your declarations page to that email:": "Adjunte su página de declaraciones a ese correo:", "Bundle and save": "Combine y ahorre", "Putting home and auto with one carrier often lowers the price of both.": "Poner casa y auto con la misma aseguradora muchas veces baja el precio de ambos.", "Quote a bundle": "Cotizar un paquete", "Fill in everyone": "Incluya a todos", "Use \"Add another\" for each driver or person going on the policy.": "Use \"Agregar otro\" para cada conductor o persona que irá en la póliza.", "Pay through your lender?": "¿Paga a través de su hipoteca?", "Upload your dec page below so I can see your mortgagee clause.": "Suba abajo su página de declaraciones para que pueda ver la cláusula de su acreedor hipotecario.", "Independent insurance for personal and commercial lines across the U.S. and México.": "Seguros independientes personales y comerciales en Estados Unidos y México.", "Coverage": "Coberturas", "Policy review": "Revisión de póliza", "Contact": "Contacto", "Tate Matheny is a licensed agent with Khaiser Insurance Group. License #22123705. Based in Arizona.": "Tate Matheny es un agente con licencia de Khaiser Insurance Group. Licencia #22123705. Con sede en Arizona.", "Coverage availability and licensing vary by state and carrier.": "La disponibilidad de coberturas y las licencias varían según el estado y la aseguradora.", "Remove": "Quitar", "People on the policy": "Personas en la póliza", "Add everyone going on the policy": "Agregue a todas las personas que irán en la póliza", "+ Add another person": "+ Agregar otra persona", "Full Property Address": "Dirección completa de la propiedad", "Full Mailing Address": "Dirección postal completa", "Same as property address": "Igual que la dirección de la propiedad", "Year Roof Replaced": "Año en que se cambió el techo", "Year A/C Replaced": "Año en que se cambió el aire acondicionado", "Other Major Updates": "Otras mejoras importantes", "Drivers & people on the policy": "Conductores y personas en la póliza", "Add everyone in your household": "Agregue a todas las personas de su hogar", "Current Home Carrier": "Aseguradora actual de casa", "Current Auto Carrier": "Aseguradora actual de auto", "Entity Name": "Nombre de la empresa", "EIN #": "EIN #", "ADOT # (if applicable)": "ADOT # (si aplica)", "Mailing Address": "Dirección postal", "Garaging Address": "Dirección donde se guardan los vehículos", "Where the vehicles are parked overnight": "Donde se estacionan los vehículos de noche", "Same as mailing address": "Igual que la dirección postal", "Year Business Started": "Año en que inició el negocio", "Years of Experience in the Industry": "Años de experiencia en la industria", "Estimated Gross Sales ($)": "Ventas brutas estimadas ($)", "Estimated Daily Miles Driven (range)": "Millas diarias estimadas (rango)", "People": "Personas", "# of Employees": "# de empleados", "# of Independent Contractors": "# de contratistas independientes", "# of Non-Driving Employees": "# de empleados que no manejan", "Owner's License #": "# de licencia del dueño", "Owner's Date of Birth": "Fecha de nacimiento del dueño", "Add every driver": "Agregue a todos los conductores", "License #": "# de licencia", "Year / Make / Model": "Año / Marca / Modelo", "VIN": "VIN", "Purchase Price ($)": "Precio de compra ($)", "Modifications ($ amount and description)": "Modificaciones (monto en $ y descripción)", "Racks, lifts, upfits, etc. Put N/A if none.": "Racks, elevaciones, adaptaciones, etc. Escriba N/A si no hay.", "Main": "Principal", "Example quote summary": "Ejemplo de resumen de cotización", "5 out of 5 stars": "5 de 5 estrellas", "e.g. My renewal went up 20%. Am I covered for hail? Put N/A if nothing specific.": "Ej.: Mi renovación subió 20%. ¿Estoy cubierto contra granizo? Escriba N/A si no hay nada en particular.", "First and last name": "Nombre y apellido", "e.g. Restaurant Manager": "Ej.: Gerente de restaurante", "e.g. 123 Main St": "Ej.: 123 Main St", "Optional": "Opcional", "5 digits": "5 dígitos", "17 characters": "17 caracteres", "Put N/A if none": "Escriba N/A si no tiene", "e.g. 100/300/100, $500 comp/collision deductibles, or N/A": "Ej.: 100/300/100, deducibles de $500 amplia/colisión, o N/A", "Call or get a quote": "Llame u obtenga una cotización", "e.g. 2018": "Ej.: 2018", "e.g. 2021": "Ej.: 2021", "Plumbing, electrical, remodels, pool, solar... or N/A": "Plomería, electricidad, remodelaciones, alberca, paneles solares... o N/A", "Home and auto limits, or N/A if you attach your dec pages below": "Límites de casa y auto, o N/A si adjunta abajo sus páginas de declaraciones", "e.g. 50–100": "Ej.: 50–100", "Sending…": "Enviando…", "Still sending, hang tight…": "Seguimos enviando, un momento…", "Copied": "Copiado", "Selected. Press Ctrl/Cmd+C to copy.": "Seleccionado. Presione Ctrl/Cmd+C para copiar.", "We saved your answers from last time.": "Guardamos sus respuestas de la última vez.", "Start over": "Empezar de nuevo", "Please fill in or fix the highlighted field. Phone numbers need 10 digits, ZIP codes 5 digits, and job titles need to be specific. Put N/A for anything that doesn't apply.": "Por favor complete o corrija el campo resaltado. Los teléfonos llevan 10 dígitos, los códigos postales 5 y la ocupación debe ser específica. Escriba N/A en lo que no aplique.", "Please add your declarations page and every highlighted field.": "Por favor agregue su página de declaraciones y complete cada campo resaltado.", "Please add your declarations page.": "Por favor agregue su página de declaraciones.", "Please add every highlighted field.": "Por favor complete cada campo resaltado.", "Please fill in the highlighted fields. We need your first and last name and a 10-digit phone number.": "Por favor complete los campos resaltados. Necesitamos su nombre y apellido y un teléfono de 10 dígitos.", "You're all set.": "¡Listo!", "English": "English"};
+  var WHAT={'auto quote request':'solicitud de cotización de auto','home quote request':'solicitud de cotización de casa','home + auto bundle quote request':'solicitud de cotización del paquete casa + auto','commercial auto quote request':'solicitud de cotización de auto comercial','policy review':'solicitud de revisión de póliza'};
+  var ITEM={Driver:'Conductor',Person:'Persona',Vehicle:'Vehículo'},REL={'Spouse':'Cónyuge','Domestic Partner':'Pareja de hecho'};
+  var RX=[
+    [/^(Driver|Person|Vehicle) (\d+)(?: · (Spouse|Domestic Partner) \(required\))?$/,function(m){return ITEM[m[1]]+' '+m[2]+(m[3]?' · '+REL[m[3]]+' (obligatorio)':'')}],
+    [/^\+ Add another (driver|person|vehicle)$/,function(m){return ES['+ Add another '+m[1]]}],
+    [/^Please fill in or fix the (\d+) highlighted fields\. /,function(m){return 'Por favor complete o corrija los '+m[1]+' campos resaltados. Los teléfonos llevan 10 dígitos, los códigos postales 5 y la ocupación debe ser específica. Escriba N/A en lo que no aplique.'}],
+    [/^You're all set, (.+)\.$/,function(m){return '¡Listo, '+m[1]+'!'}],
+    [/^Thanks for trusting us with your (.+)\. It's in, and my team or I will reach out soon to let you know we're working on it\.$/,function(m){return 'Gracias por confiarnos su '+(WHAT[m[1]]||m[1])+'. Ya la recibimos, y mi equipo o yo nos comunicaremos pronto para avisarle que estamos trabajando en ella.'}],
+    [/^Thanks for reaching out\. It's in, and my team or I will call you soon at (.+) to get the rest of the details\.$/,function(m){return 'Gracias por comunicarse. Ya la recibimos, y mi equipo o yo le llamaremos pronto al '+m[1]+' para completar los detalles.'}]
+  ];
+  var OPT={'Call':'Llamada'};
+  function tr(k,p){if(p&&p.tagName==='OPTION'&&OPT[k])return OPT[k];if(Object.prototype.hasOwnProperty.call(ES,k))return ES[k];for(var i=0;i<RX.length;i++){var m=k.match(RX[i][0]);if(m)return RX[i][1](m)}return null}
+  var SKIP='script,style,svg,pre,blockquote,figcaption,.copyable,[data-noi18n]',ATTRS=['placeholder','aria-label'],lang='en',touched=[];
+  /* options without a value would change their value when translated, so pin the English value first */
+  [].forEach.call(document.querySelectorAll('option:not([value])'),function(o){o.value=o.textContent});
+  function doText(n){
+    var p=n.parentElement;if(!p||p.closest(SKIP))return;
+    var v=n.nodeValue;if(n.__es!=null&&v===n.__es)return;
+    var k=v.replace(/\s+/g,' ').trim();if(!k)return;var t=tr(k,p);if(t==null)return;
+    n.__en=v;n.__es=v.match(/^\s*/)[0]+t+v.match(/\s*$/)[0];n.nodeValue=n.__es;touched.push(n);
+  }
+  function doAttrs(el){if(el.closest(SKIP))return;ATTRS.forEach(function(a){var v=el.getAttribute(a);if(!v)return;
+    el.__ea=el.__ea||{};if(el.__ea[a]&&el.__ea[a].es===v)return;var t=tr(v);if(t==null)return;el.__ea[a]={en:v,es:t};el.setAttribute(a,t);if(touched.indexOf(el)<0)touched.push(el)})}
+  function walk(root){
+    if(root.nodeType===3)return doText(root);if(root.nodeType!==1)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))doText(n);
+    doAttrs(root);[].forEach.call(root.querySelectorAll('[placeholder],[aria-label]'),doAttrs);
+  }
+  new MutationObserver(function(ms){if(lang!=='es')return;ms.forEach(function(m){
+    if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doAttrs(m.target);else [].forEach.call(m.addedNodes,walk)})})
+    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+  var btn=document.getElementById('langBtn'),link=document.getElementById('langLink');
+  function setLang(l,save){
+    lang=l;document.documentElement.lang=l;
+    if(l==='es')walk(document.body);
+    else{touched.forEach(function(n){
+      if(n.nodeType===3){if(n.nodeValue===n.__es)n.nodeValue=n.__en;n.__es=null}
+      else if(n.__ea){Object.keys(n.__ea).forEach(function(a){if(n.getAttribute(a)===n.__ea[a].es)n.setAttribute(a,n.__ea[a].en)});n.__ea=null}});touched=[]}
+    btn.textContent=l==='es'?'English':'Español';btn.lang=l==='es'?'en':'es';
+    link.textContent=l==='es'?'View in English':'Ver en español';link.lang=btn.lang;
+    if(save)try{localStorage.setItem('ttb-lang',l)}catch(x){}
+  }
+  btn.addEventListener('click',function(){setLang(lang==='es'?'en':'es',true)});
+  link.addEventListener('click',function(){setLang(lang==='es'?'en':'es',true)});
+  var pref=null,q=new URLSearchParams(location.search).get('lang');
+  try{pref=localStorage.getItem('ttb-lang')}catch(x){}
+  if(q==='es'||q==='en')pref=q;
+  if(!pref&&/^es\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))pref='es';
+  if(pref==='es')setLang('es',false);
 })();
 </script>
 </body>
