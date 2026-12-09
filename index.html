@@ -794,11 +794,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
             <li><b>We shop it across carriers</b><span>Looking for the right coverage at the best price we can find.</span></li>
             <li><b>We reach out with your options</b><span>By call or text, with a straight recommendation. No pressure.</span></li>
           </ol>
-          <div class="win-tate">
-            <img class="win-avatar" src="tatethebroker-github/tate-matheny.jpg" alt="" width="56" height="56">
-            <div><b>Tate Matheny</b><span>602-315-0924</span></div>
-            <div class="win-btns"><a class="btn btn-glow btn-small" href="tel:+16023150924">Call</a><a class="btn btn-ghost btn-small" href="sms:+16023150924">Text</a></div>
-          </div>
           <details class="win-copy"><summary>See what you sent</summary><pre class="win-pre"></pre></details>
           <div class="row"><a class="btn btn-ghost" href="#home">Back to home</a></div>
         </div>
@@ -865,11 +860,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
             <li><b>We shop it across carriers</b><span>Looking for the right coverage at the best price we can find.</span></li>
             <li><b>We reach out with your options</b><span>By call or text, with a straight recommendation. No pressure.</span></li>
           </ol>
-          <div class="win-tate">
-            <img class="win-avatar" src="tatethebroker-github/tate-matheny.jpg" alt="" width="56" height="56">
-            <div><b>Tate Matheny</b><span>602-315-0924</span></div>
-            <div class="win-btns"><a class="btn btn-glow btn-small" href="tel:+16023150924">Call</a><a class="btn btn-ghost btn-small" href="sms:+16023150924">Text</a></div>
-          </div>
           <details class="win-copy"><summary>See what you sent</summary><pre class="win-pre"></pre></details>
           <div class="row"><a class="btn btn-ghost" href="#home">Back to home</a></div>
         </div>
@@ -1241,7 +1231,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     if(first)first=first.charAt(0).toUpperCase()+first.slice(1);
     var what=isQ?(LINES[current].title.toLowerCase()+' request'):'policy review';
     panel.querySelector('.win-h').textContent=first?"You're all set, "+first+".":"You're all set.";
-    panel.querySelector('.win-p').textContent='Thanks for trusting us with your '+what+'. It\'s in, and my team or I will reach out soon to let you know we\'re working on it. I personally oversee every request.';
+    panel.querySelector('.win-p').textContent='Thanks for trusting us with your '+what+'. It\'s in, and my team or I will reach out soon to let you know we\'re working on it.';
     panel.querySelector('.win-files').hidden=!!res.filesSent;
     panel.querySelector('.win-pre').textContent=document.getElementById(isQ?'summary':'rSummary').textContent;
   }
