@@ -22,6 +22,7 @@ body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
+<link rel="preconnect" href="https://formsubmit.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -1119,7 +1120,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   /* automatic reply emailed to the client after they submit */
   var AUTO_REPLY='Thanks for sending this over, and for trusting us with your coverage. We\'ll get to work and keep you updated with what we find. Questions in the meantime? Call or text 602-315-0924.\n\n\u2014 Tate Matheny';
   /* check FormSubmit is up before leaving the page; if it's down, fall back to email so no lead is lost */
-  function reach(){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},6000);
+  function reach(){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},25000); /* FormSubmit sometimes stalls 10-20s before answering */
     return fetch('https://formsubmit.co/?ping='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal})
       .then(function(){clearTimeout(t);return true},function(){clearTimeout(t);return false})}
   function send(formName,fields,files,details){
@@ -1183,7 +1184,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     if(res.filesSent){h.textContent="Got it. Tate will reach out soon.";p.textContent="Here's a copy of what you sent."}
     else{h.textContent="Sent. One more step.";p.innerHTML='Your files were too large to upload here. Please email them to <a class="copyable" href="mailto:tate@khaiserinsurance.com">tate@khaiserinsurance.com</a>.'}
   }
-  function busyBtn(form,on){var b=form.querySelector('button[type="submit"]');if(!b.dataset.label)b.dataset.label=b.textContent;b.disabled=on;b.textContent=on?'Sending…':b.dataset.label}
+  function busyBtn(form,on){var b=form.querySelector('button[type="submit"]');if(!b.dataset.label)b.dataset.label=b.textContent;b.disabled=on;b.textContent=on?'Sending…':b.dataset.label;
+    clearTimeout(b._slow);if(on)b._slow=setTimeout(function(){b.textContent='Still sending, hang tight…'},5000)}
 
   /* ---------- review ---------- */
   var QUOTE_MAILTO='mailto:tate@khaiserinsurance.com?cc=mustofa@khaiserinsurance.com&subject='+encodeURIComponent('I would like a quote please!'),mailHref=QUOTE_MAILTO;
@@ -1287,7 +1289,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   var bar=document.getElementById('mbar');if(!bar)return;
   function form(){var h=(location.hash||'').slice(1);return h==='review'||h==='quote'||h.indexOf('quote-')===0}
   function tick(){var on=!form()&&window.scrollY>240;bar.classList.toggle('on',on);document.body.classList.toggle('mbar-on',on)}
-  window.addEventListener('scroll',tick,{passive:true});window.addEventListener('hashchange',function(){setTimeout(tick,0)});tick();
+  /* wake FormSubmit up while people fill in a form, so Submit doesn't wait on a slow first connection */
+  var warmed=0;function warm(){if(warmed||!/^https?:$/.test(location.protocol)||!form())return;warmed=1;
+    fetch('https://formsubmit.co/?ping='+Date.now(),{mode:'no-cors',cache:'no-store'}).catch(function(){})}
+  window.addEventListener('scroll',tick,{passive:true});window.addEventListener('hashchange',function(){setTimeout(function(){tick();warm()},0)});tick();warm();
 })();
 </script>
 </body>
