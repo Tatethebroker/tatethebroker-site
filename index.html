@@ -314,6 +314,33 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
 .err{color:var(--err);font-size:.9rem;font-weight:600}
 .done{display:grid;gap:16px}
 .done pre{font-family:var(--mono);font-size:.8rem;white-space:pre-wrap;background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0;max-height:460px;overflow:auto}
+.done{scroll-margin-top:96px}
+@media (max-width:760px){.done{scroll-margin-top:164px}}
+.done.ok>:not(.win){display:none!important}
+.done:not(.ok) .win{display:none}
+.win{display:grid;gap:18px;animation:winIn .45s ease both}
+@keyframes winIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.win-top{display:flex;gap:16px;align-items:center}
+.win-top h3{font-size:clamp(1.6rem,4vw,2.2rem);margin-top:4px}
+.win-check{width:56px;height:56px;flex:none;fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.win-check circle{stroke-dasharray:151;stroke-dashoffset:151;animation:winDraw .6s ease-out .1s forwards}
+.win-check path{stroke-dasharray:36;stroke-dashoffset:36;animation:winDraw .35s ease-out .6s forwards}
+@keyframes winDraw{to{stroke-dashoffset:0}}
+.win-p{margin:0;font-size:1.05rem;color:var(--ink)}
+.win-files{margin:0;padding:12px 14px;border-radius:8px;background:var(--sage-soft);border:1px solid var(--line)}
+.win-steps{list-style:none;counter-reset:w;margin:0;padding:0;display:grid;gap:12px}
+.win-steps li{counter-increment:w;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
+.win-steps li::before{content:counter(w);grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--rock);color:var(--on-rock);font-weight:800;font-family:var(--body)}
+.win-steps b{line-height:1.3;padding-top:5px}
+.win-steps span{color:var(--muted);font-size:.93rem}
+.win-tate{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;padding:14px;border-radius:12px;background:var(--sand);border:1px solid var(--line)}
+.win-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.win-tate>div:nth-child(2){display:grid;flex:1;min-width:150px}
+.win-tate>div:nth-child(2) span{color:var(--muted);font-size:.9rem}
+.win-btns{display:flex;gap:8px}
+.win-copy summary{cursor:pointer;font-weight:600;color:var(--rock-ink)}
+.win-copy pre{margin-top:10px}
+@media (prefers-reduced-motion:reduce){.win,.win-check circle,.win-check path{animation:none;stroke-dashoffset:0}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .copyable{font-family:var(--mono);user-select:all}
 .side{display:grid;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px)}
@@ -755,6 +782,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
         <div class="row"><button class="btn btn-rock" type="submit">Get my rec</button><span style="color:var(--muted);font-size:.88rem">A review is an opinion on your current policy. Actual savings depend on a full quote.</span></div>
       </form>
       <div class="sec done" id="rDone" hidden>
+        <div class="win" aria-live="polite">
+          <div class="win-top">
+            <svg class="win-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+            <div><span class="eyebrow">Request received</span><h3 class="win-h"></h3></div>
+          </div>
+          <p class="win-p"></p>
+          <p class="win-files" hidden>Your files were too large to upload here, so please email your dec page to <a href="mailto:tate@khaiserinsurance.com">tate@khaiserinsurance.com</a>.</p>
+          <ol class="win-steps">
+            <li><b>I review everything you sent</b><span>Your details and any dec page you sent, line by line.</span></li>
+            <li><b>I shop it across carriers</b><span>Looking for the right coverage at the best price I can find.</span></li>
+            <li><b>I reach out with your options</b><span>By call or text, with a straight recommendation. No pressure.</span></li>
+          </ol>
+          <div class="win-tate">
+            <img class="win-avatar" src="tatethebroker-github/tate-matheny.jpg" alt="" width="56" height="56">
+            <div><b>Tate Matheny</b><span>Your broker · 602-315-0924</span></div>
+            <div class="win-btns"><a class="btn btn-glow btn-small" href="tel:+16023150924">Call</a><a class="btn btn-ghost btn-small" href="sms:+16023150924">Text</a></div>
+          </div>
+          <details class="win-copy"><summary>See what you sent</summary><pre class="win-pre"></pre></details>
+          <div class="row"><a class="btn btn-ghost" href="#home">Back to home</a></div>
+        </div>
         <span class="eyebrow">Last step</span>
         <h3>Email this with your dec page attached.</h3>
         <p>Copy your request and send it to <a class="copyable" href="mailto:tate@khaiserinsurance.com">tate@khaiserinsurance.com</a> with <strong id="rAttachNames"></strong> attached.</p>
@@ -806,6 +853,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
         <div class="row"><button class="btn btn-rock" type="submit">Send my request</button><span style="color:var(--muted);font-size:.88rem">Your request goes straight to Tate. No email app needed.</span></div>
       </form>
       <div class="sec done" id="done" hidden>
+        <div class="win" aria-live="polite">
+          <div class="win-top">
+            <svg class="win-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+            <div><span class="eyebrow">Request received</span><h3 class="win-h"></h3></div>
+          </div>
+          <p class="win-p"></p>
+          <p class="win-files" hidden>Your files were too large to upload here, so please email your dec page to <a href="mailto:tate@khaiserinsurance.com">tate@khaiserinsurance.com</a>.</p>
+          <ol class="win-steps">
+            <li><b>I review everything you sent</b><span>Your details and any dec page you sent, line by line.</span></li>
+            <li><b>I shop it across carriers</b><span>Looking for the right coverage at the best price I can find.</span></li>
+            <li><b>I reach out with your options</b><span>By call or text, with a straight recommendation. No pressure.</span></li>
+          </ol>
+          <div class="win-tate">
+            <img class="win-avatar" src="tatethebroker-github/tate-matheny.jpg" alt="" width="56" height="56">
+            <div><b>Tate Matheny</b><span>Your broker · 602-315-0924</span></div>
+            <div class="win-btns"><a class="btn btn-glow btn-small" href="tel:+16023150924">Call</a><a class="btn btn-ghost btn-small" href="sms:+16023150924">Text</a></div>
+          </div>
+          <details class="win-copy"><summary>See what you sent</summary><pre class="win-pre"></pre></details>
+          <div class="row"><a class="btn btn-ghost" href="#home">Back to home</a></div>
+        </div>
         <span class="eyebrow">Last step</span>
         <h3>Send this to Tate to start your quote.</h3>
         <p>We couldn't send your request from the site, so we opened it in your email app. Just hit send. <a href="#" id="mailAgain">Didn't open?</a> Copy it below and email it to <a class="copyable" href="mailto:tate@khaiserinsurance.com">tate@khaiserinsurance.com</a>.</p>
@@ -1162,14 +1229,21 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     }catch(x){}
   }
   function setPanel(panel,res){
-    var eb=panel.querySelector('.eyebrow'),h=panel.querySelector('h3'),p=panel.querySelector('p');
+    var eb=panel.querySelector(':scope>.eyebrow'),h=panel.querySelector(':scope>h3'),p=panel.querySelector(':scope>p');
     if(!panel.dataset.orig)panel.dataset.orig=JSON.stringify([eb.innerHTML,h.innerHTML,p.innerHTML]);
-    var o=JSON.parse(panel.dataset.orig);
+    var o=JSON.parse(panel.dataset.orig);eb.innerHTML=o[0];h.innerHTML=o[1];p.innerHTML=o[2];
     [].forEach.call(panel.querySelectorAll('[data-fallback]'),function(el){el.hidden=!!res.ok||el.dataset.keepHidden==='1'});
-    if(!res.ok){eb.innerHTML=o[0];h.innerHTML=o[1];p.innerHTML=o[2];return}
-    eb.textContent='Sent';
-    if(res.filesSent){h.textContent="Got it. Tate will reach out soon.";p.textContent="Here's a copy of what you sent."}
-    else{h.textContent="Sent. One more step.";p.innerHTML='Your files were too large to upload here. Please email them to <a class="copyable" href="mailto:tate@khaiserinsurance.com">tate@khaiserinsurance.com</a>.'}
+    panel.classList.toggle('ok',!!res.ok);
+    if(!res.ok)return;
+    /* success screen: thank them by first name and say what happens next */
+    var isQ=panel.id==='done',fn=document.querySelector(isQ?'#formBody [data-k="First Name"]':'#r-first');
+    var first=fn&&fn.value.trim()?fn.value.trim().split(/\s+/)[0]:'';
+    if(first)first=first.charAt(0).toUpperCase()+first.slice(1);
+    var what=isQ?(LINES[current].title.toLowerCase()+' request'):'policy review';
+    panel.querySelector('.win-h').textContent=first?"You're all set, "+first+".":"You're all set.";
+    panel.querySelector('.win-p').textContent='Thanks for trusting me with your '+what+'. It landed in my inbox, and I\'ll personally be in touch soon.';
+    panel.querySelector('.win-files').hidden=!!res.filesSent;
+    panel.querySelector('.win-pre').textContent=document.getElementById(isQ?'summary':'rSummary').textContent;
   }
   function busyBtn(form,on){var b=form.querySelector('button[type="submit"]');if(!b.dataset.label)b.dataset.label=b.textContent;b.disabled=on;b.textContent=on?'Sending…':b.dataset.label;
     clearTimeout(b._slow);if(on)b._slow=setTimeout(function(){b.textContent='Still sending, hang tight…'},5000)}
@@ -1259,7 +1333,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     document.getElementById(isQ?'summary':'rSummary').textContent=txt;
     if(isQ){var an=document.getElementById('attachNote');an.hidden=true;an.dataset.keepHidden='1'}
     setPanel(panel,{ok:true,filesSent:!q.get('nofiles')});
-    if(!txt)panel.querySelector('pre').hidden=true,panel.querySelector('p').textContent='Tate will reach out soon.';
+    if(!txt)panel.querySelector('.win-copy').hidden=true;
     frm.hidden=true;panel.hidden=false;
     history.replaceState(null,'',location.pathname+'#'+(isQ?'quote':'review'));
   })();
