@@ -320,9 +320,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
 .done:not(.ok) .win{display:none}
 .win{display:grid;gap:18px;animation:winIn .45s ease both}
 @keyframes winIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.win-top{display:flex;gap:16px;align-items:center}
-.win-top h3{font-size:clamp(1.6rem,4vw,2.2rem);margin-top:4px}
-.win-check{width:56px;height:56px;flex:none;fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* after a successful send: hide the hero, tabs and tips, center a single clean card */
+[data-view].is-sent .phero,[data-view].is-sent .side,[data-view].is-sent .tabs{display:none!important}
+[data-view].is-sent .qwrap{grid-template-columns:minmax(0,760px);justify-content:center}
+[data-view].is-sent .done.ok{padding:clamp(28px,5vw,56px)}
+.win{justify-items:center;text-align:center}
+.win-top{display:grid;gap:14px;justify-items:center}
+.win-top h3{font-size:clamp(2.4rem,7vw,3.6rem);margin-top:6px}
+.win-p{max-width:560px}
+.win-steps{text-align:left;width:100%;max-width:520px;padding:22px 0 4px;border-top:1px solid var(--line)}
+.win-copy{width:100%;max-width:520px;text-align:left}
+.win-check{width:76px;height:76px;flex:none;fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .win-check circle{stroke-dasharray:151;stroke-dashoffset:151;animation:winDraw .6s ease-out .1s forwards}
 .win-check path{stroke-dasharray:36;stroke-dashoffset:36;animation:winDraw .35s ease-out .6s forwards}
 @keyframes winDraw{to{stroke-dashoffset:0}}
@@ -1224,6 +1232,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     var o=JSON.parse(panel.dataset.orig);eb.innerHTML=o[0];h.innerHTML=o[1];p.innerHTML=o[2];
     [].forEach.call(panel.querySelectorAll('[data-fallback]'),function(el){el.hidden=!!res.ok||el.dataset.keepHidden==='1'});
     panel.classList.toggle('ok',!!res.ok);
+    var sec=panel.closest('[data-view]');if(sec)sec.classList.toggle('is-sent',!!res.ok);
     if(!res.ok)return;
     /* success screen: thank them by first name and say what happens next */
     var isQ=panel.id==='done',fn=document.querySelector(isQ?'#formBody [data-k="First Name"]':'#r-first');
