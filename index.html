@@ -1435,7 +1435,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     });
   }
   window.addEventListener('pagehide',partialFollowUp);
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')partialFollowUp()});
+  var awayT;document.addEventListener('visibilitychange',function(){clearTimeout(awayT);if(document.visibilityState==='hidden')awayT=setTimeout(function(){if(document.visibilityState==='hidden')partialFollowUp()},30*60*1000)});
 
   /* back from FormSubmit: show the thank-you panel */
   (function(){
