@@ -1292,6 +1292,28 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
   }
   var picked=fileWidget('drop','decFile','fileList');
 
+  /* ---------- lead source: where this visitor came from (bio links carry ?utm_source=..., otherwise the referring site) ---------- */
+  var leadSource=(function(){
+    var NAMES={instagram:'Instagram',ig:'Instagram',tiktok:'TikTok',facebook:'Facebook',fb:'Facebook',linkedin:'LinkedIn',google:'Google',gbp:'Google Business Profile',card:'Business card',businesscard:'Business card',flyer:'Flyer',qr:'QR code',email:'Email',text:'Text message',ivanhoe:'Ivanhoe Auto Sales'};
+    function nice(v){v=String(v||'').trim();var k=v.toLowerCase().replace(/[^a-z0-9]/g,'');return NAMES[k]||(v.charAt(0).toUpperCase()+v.slice(1))}
+    function fromRef(r){
+      var h='';try{h=new URL(r).hostname.replace(/^www\./,'')}catch(e){return ''}
+      if(!h||h===location.hostname)return '';
+      var map=[[/(^|\.)google\./,'Google search'],[/instagram\.com$/,'Instagram'],[/tiktok\.com$/,'TikTok'],[/(facebook\.com|fb\.com|fb\.me)$/,'Facebook'],[/(linkedin\.com|lnkd\.in)$/,'LinkedIn'],[/bing\.com$/,'Bing search'],[/yahoo\.com$/,'Yahoo search'],[/duckduckgo\.com$/,'DuckDuckGo search'],[/(chatgpt\.com|openai\.com)$/,'ChatGPT'],[/perplexity\.ai$/,'Perplexity'],[/claude\.ai$/,'Claude'],[/(yelp\.com)$/,'Yelp'],[/(nextdoor\.com)$/,'Nextdoor'],[/(t\.co|twitter\.com|x\.com)$/,'X (Twitter)']];
+      for(var i=0;i<map.length;i++)if(map[i][0].test(h))return map[i][1];
+      return h;
+    }
+    var q=new URLSearchParams(location.search),src=q.get('utm_source'),camp=q.get('utm_campaign'),now='';
+    if(src)now=nice(src)+(camp&&camp.toLowerCase()!=='bio'?' ('+camp+')':camp?' bio link':'');
+    else now=fromRef(document.referrer);
+    var today=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    var first=null;try{first=JSON.parse(localStorage.getItem('ttb_src')||'null')}catch(e){}
+    if(now&&!first){first={s:now,d:today};try{localStorage.setItem('ttb_src',JSON.stringify(first))}catch(e){}}
+    var visit=now||'Direct (typed the address, a bookmark, or a link from a text or email)';
+    var out=visit;
+    if(first&&first.s!==now)out=visit+' · first found you via '+first.s+' on '+first.d;
+    return function(){return out};
+  })();
   /* ---------- real submissions: sent by Formspree (formspree.io, paid Personal plan), which emails Tate and Mustofa ---------- */
   var LIVE=/^https?:$/.test(location.protocol),FORM_URL='https://formspree.io/f/xvkrzqae';
   /* Formspree takes up to 5 files of 25MB each; the email links to them */
@@ -1304,7 +1326,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
     var fd=new FormData();
     fd.append('_subject',fields.subject);
     Object.keys(fields).forEach(function(k){if(k!=='subject')fd.append(k,fields[k]||'')});
-    fd.append('details',details);
+    fd.append('lead_source',leadSource());
+    fd.append('details',details+'\n\nLead source: '+leadSource());
     if(withFiles)files.forEach(function(file,i){fd.append('dec_page_'+(i+1),file,file.name)});
     var ac=new AbortController(),t=setTimeout(function(){ac.abort()},60000);
     return fetch(FORM_URL,{method:'POST',body:fd,headers:{Accept:'application/json'},signal:ac.signal})
@@ -1459,10 +1482,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rock);border-col
       var name=first+' '+last,fd=new FormData();
       fd.append('_subject','Unfinished '+(kind==='quote'?'quote':'review')+' · '+what+' · '+name);
       fd.append('name',name);fd.append('email',email);fd.append('phone',phone);fd.append('policy_type','Unfinished: '+what);
+      fd.append('lead_source',leadSource());
       fd.append('details',['UNFINISHED '+(kind==='quote'?'QUOTE':'POLICY REVIEW')+' · Tate The Broker','',
         name+' started a '+what.toLowerCase()+(kind==='quote'?' request':'')+' on the website and left before sending it. They may still come back and finish.','',
         '• Name: '+name,'• Phone: '+(phone||'—'),'• Email: '+(email||'—'),'• Filled in '+done+' of '+all.length+' questions','',
-        'Only their contact info is included here. The form told them we may reach out if they don\'t finish.'].join('\n'));
+        'Only their contact info is included here. The form told them we may reach out if they don\'t finish.','','Lead source: '+leadSource()].join('\n'));
       navigator.sendBeacon(FORM_URL,fd);
     });
   }
